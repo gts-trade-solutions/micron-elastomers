@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Design tokens. Light, warm, engineering-clean.
+   Change --color-accent to re-brand the whole site.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --color-page: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-footer: #efede8;
+
+  --color-ink: #1b1d1f;
+  --color-muted: #5f6368;
+  --color-line: #e4e2dc;
+
+  --color-accent: #e8590c;
+  --color-accent-dark: #c74a08;
+  --color-accent-soft: #fdf1e9;
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 12px;
+
+  --shadow-card: 0 1px 2px rgb(27 29 31 / 0.04), 0 4px 16px rgb(27 29 31 / 0.05);
+  --shadow-card-hover: 0 2px 6px rgb(27 29 31 / 0.06),
+    0 18px 40px rgb(27 29 31 / 0.11);
+  --shadow-nav: 0 1px 2px rgb(27 29 31 / 0.04), 0 8px 28px rgb(27 29 31 / 0.07);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    background-color: var(--color-page);
+    /* Anchor offset so headings clear the sticky nav. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  /* Visible, high-contrast focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  /* Small uppercase eyebrow used above section headings. */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
+/* Composited animations: hint the GPU. */
+.gpu {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Reduced motion. Handled in CSS rather than by branching the
+   markup, so the server and client render the same tree.
+   ────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  /* The marquee stands still; let people pan it themselves instead. */
+  .marquee-viewport {
+    overflow-x: auto;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+}
