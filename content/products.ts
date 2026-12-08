@@ -129,7 +129,7 @@ export const productCategories: ProductCategory[] = [
     slug: "rubber-profiles",
     name: "Rubber Profiles",
     profile: "windshield",
-    image: "/images/cat-rubber-profiles.jpg",
+    image: "/images/products/epdm-rubber-profiles-2.jpg",
     summary: "EPDM, windshield and solid sections in a range of hardnesses.",
     intro:
       "Hollow and solid sections extruded to drawing, in EPDM and natural rubber compounds.",
@@ -160,7 +160,7 @@ export const productCategories: ProductCategory[] = [
       { name: "EPDM Rubber Gasket", image: "/images/products/epdm-gaskets.jpg" },
       {
         name: "EPDM Gasket for Curtain Wall",
-        image: "/images/products/curtain-wall-gaskets.jpg",
+        image: "/images/products/curtain-wall-gaskets-3.jpg",
       },
     ],
   },
@@ -187,7 +187,7 @@ export const productCategories: ProductCategory[] = [
     slug: "window-profiles-for-railway-industry",
     name: "Window Profiles for Railway Industry",
     profile: "h-profile",
-    image: "/images/cat-railway-window-profiles.jpg",
+    image: "/images/products/decoupling-rubber-for-train-railways.jpg",
     summary: "EPDM window sections for rolling stock glazing.",
     intro:
       "Window glazing sections for coaches and rolling stock, extruded in EPDM.",
@@ -195,7 +195,7 @@ export const productCategories: ProductCategory[] = [
       {
         name: "EPDM Window Profiles for Railway Industry",
         image:
-          "/images/products/epdm-window-profiles-for-railway-industry.png",
+          "/images/products/decoupling-rubber-for-train-railways.jpg",
       },
     ],
   },

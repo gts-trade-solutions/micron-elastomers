@@ -332,11 +332,15 @@ page and report nonsense.
 
 ## Images
 
-Short version: 33 photographs, all from the company's own site, all served
-locally through `next/image` at `4 / 3`. Everything else is drawn SVG.
+Short version: 32 photographs served locally through `next/image` at `4 / 3`.
+Category cards carry the photograph with the cross-section as a corner stamp;
+product tiles carry the photograph; everything else on the site is drawn SVG.
 
-Long version, including which real photographs should replace what and at what
-size: [`docs/IMAGES.md`](docs/IMAGES.md).
+**Three inherited images were not the company's own** — two carried another
+firm's watermark, one was a generic supplier composite — and have been swapped
+for clean files from the same library. The 76 unused product photographs have
+not been audited. That, plus which real photographs to commission and at what
+size, is in [`docs/IMAGES.md`](docs/IMAGES.md).
 
 ---
 

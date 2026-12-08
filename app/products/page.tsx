@@ -57,7 +57,7 @@ export default function ProductsPage() {
               Profile families
             </h2>
             <p className="label text-faint">
-              Each card is a cross-section, not a photograph
+              Stamped with the section each family is built around
             </p>
           </div>
 

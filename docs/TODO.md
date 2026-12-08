@@ -194,7 +194,27 @@ number, issuing body and expiry date** and it will be published as a stated
 fact with the scan linked. A certification badge is among the strongest trust
 signals available to an exporter — this is worth chasing.
 
-### 13. GST and CIN placement
+### 13. Photograph provenance — needs an answer
+
+Three of the photographs inherited from the old site were **not** the
+company's own: one pair carried another firm's watermark, one was a generic
+catalogue composite used across many rubber suppliers. They have been replaced
+with clean images from the same library, and one watermarked file
+(`curtain-wall-gaskets-2.jpg`, stamped "Gaurav Rubber Udyog") is kept unused
+as evidence.
+
+Two questions for the company:
+
+1. **Which images on the old site are actually yours?** If an agency padded it
+   with supplier photographs, you may be publishing a competitor's product
+   shots today.
+2. **Is there an original photo archive?** Full-resolution originals beat
+   anything recovered from a web page.
+
+Detail in [`docs/IMAGES.md`](IMAGES.md). The 76 unused files in
+`public/images/products/` have not been audited — check any one before using it.
+
+### 14. GST and CIN placement
 
 Currently in the footer only, as specified:
 `33AABCM4779L1Z3` · `U25199TN1982PTC009326`. Confirm both are current.
@@ -217,7 +237,8 @@ Currently in the footer only, as specified:
 | 10 | Real die drawings | `components/profiles/profiles.ts` | No |
 | 11 | IndiaMART factsheet — publish or not | decision | No |
 | 12 | ISO certificate — verify and publish | decision | No |
-| 13 | GST / CIN still current | `content/company.ts` | No |
+| 13 | Photograph provenance — confirm ownership | `content/products.ts` | No |
+| 14 | GST / CIN still current | `content/company.ts` | No |
 
 Items 1–5 are roughly an hour of work once the values exist. Items 6–7 are the
 ones that change whether an engineer believes the company can make their part.

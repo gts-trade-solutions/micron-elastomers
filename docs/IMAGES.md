@@ -10,35 +10,85 @@ published size and is served locally through `next/image`.
 
 | Place | Aspect | Source | Count |
 | --- | --- | --- | --- |
-| Category card — `/products` | `4 / 3` | `category.image` in [`content/products.ts`](../content/products.ts) | 9 |
-| Category hero — `/products/[category]` | `4 / 3` | same field | 9 |
-| Product tile — `/products/[category]` | `4 / 3` | `item.image` | 24 |
+| Category card — home, Product range | `4 / 3`, `object-cover` | `category.image` in [`content/products.ts`](../content/products.ts) | 9 |
+| Category card — `/products` | `4 / 3`, `object-cover` | same field, same component | 9 |
+| Product tile — `/products/[category]` | `4 / 3`, `object-contain` | `item.image` | 24 |
+| Category page header | — | cross-section line art, no photograph | — |
 | Open Graph card | `1200 × 630` | drawn at build time, [`app/opengraph-image.tsx`](../app/opengraph-image.tsx) | — |
 | Favicon | `32 × 32` | [`app/icon.svg`](../app/icon.svg), SVG line art | — |
+
+`category.image` is **also** used as the Open Graph image for each category
+route, which is why it is referenced even where no photograph is drawn.
 
 Everything else on the site is **drawn, not photographed** — the profile
 cross-sections in [`components/profiles/`](../components/profiles/) are hand-authored
 SVG on a `120 × 120` viewBox and scale to any size. The hero, Industries,
 Capabilities, Process, About and CTA sections carry no raster images at all.
-That is deliberate: engineering line art reads as a component manufacturer,
-stock photography reads as a trade directory.
+
+The split is deliberate. Line art carries the parts of the site that are about
+*capability* — what the company can make — because a drawing reads as a
+component manufacturer where a stock photo reads as a trade directory. The
+product grids carry photographs, because a buyer choosing a section wants to
+see the actual extrusion. Each category card does both: the photograph fills
+the card, and the cross-section sits in the corner as a drawing stamp.
 
 ## Current inventory
 
 ```
 public/images/
-  cat-*.jpg               8   category leads
-  products/*.jpg|.jpeg  100   product photographs (24 referenced)
+  cat-*.jpg               8   category leads (6 referenced)
+  products/*.jpg|.jpeg  100   product photographs (26 referenced)
   hero-*.jpg              5   unused — left over from the previous build
   logo.png                1   unused — bitmap, see "What the client must supply"
 ```
 
-33 files are referenced, ~4.4 MB on disk. `next/image` resizes and re-encodes
-on demand, so a visitor never downloads the originals.
+32 unique files are referenced, ~3.8 MB on disk. `next/image` resizes and
+re-encodes to WebP on demand, so a visitor never downloads the originals — the
+nine category cards cost about 100 KB in total on a phone.
+
+Three of the eight `cat-*.jpg` leads are unreferenced because the photograph
+they held was replaced; see Provenance below.
 
 Image paths in `content/products.ts` are plain strings, so a typo is not a
 build error — it is a broken image at runtime. Re-run the check under
 "Verifying" below after editing that file.
+
+## Provenance — read this before commissioning anything
+
+**The photograph library is not all the company's own work.** It was taken
+from micronelastomers.com, and that site in turn carries images that came from
+elsewhere. A review of all 33 referenced files found three kinds of problem,
+and the three affected images have been swapped out for clean alternatives
+from the same library:
+
+| Was | Problem | Now |
+| --- | --- | --- |
+| `cat-railway-window-profiles.jpg` and `products/epdm-window-profiles-for-railway-industry.png` | A third party's swirl watermark is visible behind the profiles | `products/decoupling-rubber-for-train-railways.jpg` |
+| `cat-rubber-profiles.jpg` | Generic multi-colour catalogue composite that circulates across many rubber suppliers; not identifiably this company's work | `products/epdm-rubber-profiles-2.jpg` |
+| `products/curtain-wall-gaskets.jpg` | Phone snapshot of a hand holding a gasket over a desk | `products/curtain-wall-gaskets-3.jpg` |
+
+**Not swapped, and still in the folder:**
+`products/curtain-wall-gaskets-2.jpg` is watermarked **"Gaurav Rubber Udyog"**
+— a different company — over a "Vivo V15Pro" camera stamp. It is unused, and
+it must stay unused. It is kept only as evidence of the problem.
+
+The 76 unreferenced files in `public/images/products/` have **not** been
+audited. Before using any of them, open it at full size and look for a
+watermark, a competitor's name, or a phone-camera stamp.
+
+### What this means for the client
+
+Two questions worth putting to them before any photography is commissioned:
+
+1. **Which of these photographs are actually theirs?** If the old site was
+   built by an agency that padded it with supplier images, the company may be
+   publishing a competitor's product shots today without knowing it.
+2. **Is there an original photo archive?** Full-resolution originals, if they
+   exist, are better than anything recoverable from a web page.
+
+Publishing another manufacturer's watermarked photograph on a site that asks
+an OEM engineer for trust is the kind of detail that loses the enquiry. It is
+also the kind a procurement team checks.
 
 ## Known weak spots
 
@@ -49,6 +99,7 @@ retina display:
 | --- | --- | --- | --- |
 | `products/container-rubber.jpg` | 750 × 750 | **Door Rubber** category lead | Only category without its own `cat-` lead. Square source cropped to 4:3. |
 | `products/wind-shield-rubber-profiles.jpg` | 500 × 500 | Windshield Rubber Profile tile | Smallest file on the site; soft at card width. |
+| `products/decoupling-rubber-for-train-railways.jpg` | — | Railway category lead **and** its only item | Shot on a shop floor rather than a sweep, and now doing double duty. A clean railway window-profile shot is the first photograph to commission. |
 
 Product photographs also have mixed backgrounds (some white sweep, some shop
 floor), which is why every tile sits on a `bg-raised` card with a border

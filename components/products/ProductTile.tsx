@@ -44,7 +44,6 @@ export default function ProductTile({
           // Three up on desktop, two on tablet, one on a phone.
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
           className="object-contain p-6 transition-transform duration-slow ease-out-expo motion-safe:group-hover:scale-105"
-          loading={index < 3 ? "eager" : "lazy"}
         />
       </div>
 
