@@ -81,21 +81,34 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${archivo.variable} ${inter.variable} ${plexMono.variable} bg-base text-ink antialiased`}
-      >
+    /* suppressHydrationWarning: the inline script below adds .js to this
+       element while the browser is still parsing the HTML, so the server's
+       <html lang="en"> and the hydrating client's <html lang="en" class="js">
+       necessarily disagree. React only needs to be told to accept that, and
+       the flag applies one level deep — to this element's own attributes, not
+       to anything inside it. This is the pattern Next documents for a theme
+       script in "Preventing flash before hydration". */
+    <html lang="en" suppressHydrationWarning>
+      <head>
         {/* Marks the document as scripted, synchronously, before the first
             paint. Every animation that starts from a hidden state is gated on
             this class, so without JavaScript nothing is ever hidden and the
             page simply renders finished — no <noscript> override, and no
-            flash of hidden content either way. */}
+            flash of hidden content either way.
+
+            It lives in <head> so it runs before the browser paints any of
+            <body>; from inside <body> it would still beat first paint in
+            practice, but this is the documented placement and strictly
+            earlier. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `document.documentElement.classList.add("js")`,
           }}
         />
-
+      </head>
+      <body
+        className={`${archivo.variable} ${inter.variable} ${plexMono.variable} bg-base text-ink antialiased`}
+      >
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
 
