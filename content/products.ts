@@ -35,6 +35,13 @@ export type ProductCategory = {
   /** Longer intro for the category page. */
   intro: string;
   items: ProductItem[];
+  /**
+   * Every photograph the manufacturer publishes for this family, shown as a
+   * grid on the category page. Deduplicated: the source site serves the same
+   * shot under several names (114 files, 83 distinct photographs), and three
+   * of those carried another company's watermark. See docs/IMAGES.md.
+   */
+  gallery: string[];
 };
 
 export const productCategories: ProductCategory[] = [
@@ -66,6 +73,23 @@ export const productCategories: ProductCategory[] = [
         image: "/images/products/rubber-corner-moulding.jpg",
       },
     ],
+    gallery: [
+      "/images/cat-rubber-products.jpg",
+      "/images/products/epdm-rubber-extrusions.jpg",
+      "/images/products/flocked-glass-run-channel-2.jpg",
+      "/images/products/flocked-glass-run-channel-3.jpg",
+      "/images/products/flocked-glass-run-channel.jpg",
+      "/images/products/flocked-glass-run-channel.png",
+      "/images/products/glazing-rubber-2.jpg",
+      "/images/products/glazing-rubber.jpeg",
+      "/images/products/glazing-rubber.jpg",
+      "/images/products/nylon-flocked-channels.jpeg",
+      "/images/products/nylon-flocked-channels.jpg",
+      "/images/products/rubber-cords-2.jpg",
+      "/images/products/rubber-corner-moulding-2.jpg",
+      "/images/products/rubber-corner-moulding.jpg",
+      "/images/products/rubber-extrusion-profile.jpg",
+    ],
   },
   {
     slug: "epdm-rubber-products",
@@ -83,7 +107,7 @@ export const productCategories: ProductCategory[] = [
       },
       {
         name: "EPDM Rubber for Solar Panels",
-        image: "/images/products/epdm-rubber-for-solar-panel.jpg",
+        image: "/images/products/epdm-rubber-for-solar-panel-3.jpg",
       },
       { name: "EPDM Tube", image: "/images/products/epdm-rubber-tube.jpg" },
       {
@@ -95,6 +119,28 @@ export const productCategories: ProductCategory[] = [
         name: "EPDM Spline Rubber",
         image: "/images/products/epdm-spline-rubber.jpg",
       },
+    ],
+    gallery: [
+      "/images/products/epdm-gasket-for-upvc-windows-doors.jpg",
+      "/images/products/epdm-gasket-for-upvc-windows-doors.png",
+      "/images/products/epdm-rubber-extrusions-2.jpg",
+      "/images/products/epdm-rubber-extrusions-3.jpg",
+      "/images/products/epdm-rubber-extrusions.png",
+      "/images/products/epdm-rubber-for-aluminium-windows-2.jpg",
+      "/images/products/epdm-rubber-for-aluminium-windows-3.jpg",
+      "/images/products/epdm-rubber-for-solar-panel-2.jpg",
+      "/images/products/epdm-rubber-for-solar-panel-3.jpg",
+      "/images/products/epdm-rubber-for-upvc-windows-doors.jpg",
+      "/images/products/epdm-rubber-tube-2.jpg",
+      "/images/products/epdm-rubber-tube.jpeg",
+      "/images/products/epdm-rubber-tube.jpg",
+      "/images/products/epdm-spline-rubber-2.jpg",
+      "/images/products/epdm-spline-rubber-3.jpg",
+      "/images/products/epdm-spline-rubber.jpg",
+      "/images/products/microwave-cured-epdm-rubber.jpg",
+      "/images/products/microwave-cured-epdm-rubbers-for-upvc-windows-2.jpg",
+      "/images/products/microwave-cured-epdm-rubbers-for-upvc-windows-3.jpg",
+      "/images/products/solar-panel-epdm-rubber.jpg",
     ],
   },
   {
@@ -124,6 +170,21 @@ export const productCategories: ProductCategory[] = [
         image: "/images/products/epdm-railway-rubber-gaskets.jpg",
       },
     ],
+    gallery: [
+      "/images/cat-automotive-profiles.jpg",
+      "/images/products/automotive-rubber-profiles-3.jpg",
+      "/images/products/automotive-rubber-profiles.jpg",
+      "/images/products/bus-body-building-profiles.jpg",
+      "/images/products/bus-body-door-profiles.png",
+      "/images/products/bus-body-profiles-2.jpg",
+      "/images/products/bus-body-profiles-4.jpg",
+      "/images/products/bus-body-profiles.jpg",
+      "/images/products/bus-body-wheel-profiles.jpg",
+      "/images/products/rubber-profiles-for-automobile-industry.png",
+      "/images/products/window-rubber-profile-2.jpg",
+      "/images/products/window-rubber-profile.jpg",
+      "/images/products/window-rubber-profile.png",
+    ],
   },
   {
     slug: "rubber-profiles",
@@ -136,7 +197,7 @@ export const productCategories: ProductCategory[] = [
     items: [
       {
         name: "EPDM Rubber Profiles",
-        image: "/images/products/epdm-rubber-profiles.jpg",
+        image: "/images/products/epdm-rubber-profiles-3.jpg",
       },
       {
         name: "Windshield Rubber Profiles",
@@ -146,6 +207,11 @@ export const productCategories: ProductCategory[] = [
         name: "Solid Rubber Profiles",
         image: "/images/products/rubber-profile.jpg",
       },
+    ],
+    gallery: [
+      "/images/products/epdm-rubber-profiles-2.jpg",
+      "/images/products/epdm-rubber-profiles-3.jpg",
+      "/images/products/wind-shield-rubber-profiles.jpg",
     ],
   },
   {
@@ -162,6 +228,12 @@ export const productCategories: ProductCategory[] = [
         name: "EPDM Gasket for Curtain Wall",
         image: "/images/products/curtain-wall-gaskets-3.jpg",
       },
+    ],
+    gallery: [
+      "/images/cat-architectural-gaskets.jpg",
+      "/images/products/curtain-wall-gaskets-3.jpg",
+      "/images/products/curtain-wall-gaskets.jpg",
+      "/images/products/structural-rubber-glazing.jpg",
     ],
   },
   {
@@ -182,6 +254,16 @@ export const productCategories: ProductCategory[] = [
         image: "/images/products/glass-rubber-beadings-2.jpg",
       },
     ],
+    gallery: [
+      "/images/cat-rubber-beadings.jpg",
+      "/images/products/glass-rubber-beading.jpg",
+      "/images/products/glass-rubber-beadings-2.jpg",
+      "/images/products/glass-rubber-beadings-3.jpg",
+      "/images/products/glass-rubber-beadings-4.jpg",
+      "/images/products/glass-rubber-beadings-for-building-construction.jpg",
+      "/images/products/natural-rubber-beadings-2.jpg",
+      "/images/products/natural-rubber-beadings-3.jpg",
+    ],
   },
   {
     slug: "window-profiles-for-railway-industry",
@@ -198,6 +280,15 @@ export const productCategories: ProductCategory[] = [
           "/images/products/decoupling-rubber-for-train-railways.jpg",
       },
     ],
+    gallery: [
+      "/images/cat-epdm-rubber-products.jpg",
+      "/images/products/decoupling-rubber-for-train-railways.jpeg",
+      "/images/products/decoupling-rubber-for-train-railways.jpg",
+      "/images/products/epdm-railway-rubber-gaskets-2.jpg",
+      "/images/products/epdm-railway-rubber-gaskets.jpg",
+      "/images/products/railway-glazing-rubber.jpg",
+      "/images/products/railway-window-profiles.jpg",
+    ],
   },
   {
     slug: "epdm-strips",
@@ -209,6 +300,11 @@ export const productCategories: ProductCategory[] = [
       "Flat, ribbed and self-adhesive-ready EPDM strip, supplied in coil or cut lengths.",
     items: [
       { name: "EPDM Strips", image: "/images/products/epdm-strips.jpg" },
+    ],
+    gallery: [
+      "/images/cat-epdm-strips.jpg",
+      "/images/products/epdm-door-window-strips.jpg",
+      "/images/products/epdm-strips-2.jpg",
     ],
   },
   {
@@ -224,6 +320,11 @@ export const productCategories: ProductCategory[] = [
         name: "Container Rubber Seal",
         image: "/images/products/container-rubber-seal.jpg",
       },
+    ],
+    gallery: [
+      "/images/products/container-rubber-seal-2.jpg",
+      "/images/products/container-rubber-seal-3.jpg",
+      "/images/products/container-rubber.jpg",
     ],
   },
 ];
@@ -247,3 +348,10 @@ export const allProductNames = productCategories.flatMap((category) =>
 );
 
 export const totalProductCount = allProductNames.length;
+
+/** Every distinct photograph published across all families. */
+export const allGalleryPhotos = productCategories.flatMap(
+  (category) => category.gallery,
+);
+
+export const totalPhotoCount = allGalleryPhotos.length;

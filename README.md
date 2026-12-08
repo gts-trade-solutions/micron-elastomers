@@ -186,7 +186,7 @@ content/                  all copy, typed (see above)
 components/
   sections/               Hero HeroProfile Industries ProductRange
                           Capabilities Process About CtaBand
-  products/               CategoryCard ProductTile CursorLabel
+  products/               CategoryCard ProductTile CategoryGallery CursorLabel
   profiles/               profiles.ts (10 cross-sections) + ProfileArt
   layout/                 Header Footer Wordmark PageHeader PageTransition WhatsAppFab
   providers/              Motion SmoothScroll ScrollReveal
@@ -343,15 +343,23 @@ page and report nonsense.
 
 ## Images
 
-Short version: 32 photographs served locally through `next/image` at `4 / 3`.
-Category cards carry the photograph with the cross-section as a corner stamp;
-product tiles carry the photograph; everything else on the site is drawn SVG.
+The site publishes **every usable photograph from micronelastomers.com**:
+76 distinct shots, served locally through `next/image`.
 
-**Three inherited images were not the company's own** — two carried another
-firm's watermark, one was a generic supplier composite — and have been swapped
-for clean files from the same library. The 76 unused product photographs have
-not been audited. That, plus which real photographs to commission and at what
-size, is in [`docs/IMAGES.md`](docs/IMAGES.md).
+`public/images/` holds 114 files, but they are only **83 distinct
+photographs** — the source site serves the same shot under up to five names,
+byte for byte identical. Deduplication is by perceptual hash, not filename.
+**Six photographs are excluded on provenance**: one is watermarked with a
+different company's name, three carry a third party's watermark, one is a
+generic multi-supplier composite, and one contains a car-plant photograph that
+is not this company's. Three of those were live on the old site.
+
+Category cards carry a photograph with the cross-section as a corner stamp,
+product tiles carry a photograph, and each category page ends with a gallery
+of every photograph in that family. Everything else on the site is drawn SVG.
+
+Full detail, including what photography to commission:
+[`docs/IMAGES.md`](docs/IMAGES.md).
 
 ---
 

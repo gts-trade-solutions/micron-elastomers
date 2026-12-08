@@ -126,29 +126,51 @@ These are the numbers an OEM engineer actually scans for. They are the highest
 value content on this list after the contact details — a procurement manager
 comparing three suppliers will compare these fields and nothing else.
 
-### 8. A vector logo
+### 8. A vector logo — and a decision about the brand blue
 
 **File:** [`components/layout/Wordmark.tsx`](../components/layout/Wordmark.tsx)
-**Now:** the company name set in Archivo, which is a respectable fallback
+**Now:** the real logo from the old site, `public/images/logo.png`, a
+120 × 120 PNG rendered at 24px beside the name set in Archivo
 
-SVG or EPS, single colour, plus a version that reads on a near-black
-background. One file, one component — header and footer both update.
-`public/images/logo.png` is a small bitmap from the old site and is unused.
+The bitmap has a genuinely transparent background, so it sits on the charcoal
+without a plate. It is sharp at 24px and nowhere near sharp enough for
+anything larger or for print. Supply **SVG or EPS**.
+
+**There is also a colour decision here.** The mark is blue; the site's accent
+is orange. At 24px in the header the clash is mild, but a larger logo would
+make it obvious. Three ways out, in order of preference:
+
+1. **Change the accent to the brand blue.** One line —
+   `--color-accent` in [`app/globals.css`](../app/globals.css) — plus
+   `--color-accent-ink` and the four values listed in the README that cannot
+   read a CSS variable. This is the honest option: the company already has a
+   brand colour and the site should use it.
+2. **Supply a monochrome version of the mark** for dark backgrounds, and keep
+   the orange.
+3. **Leave it.** Defensible while the mark stays small.
+
+A quick note on option 1: any new accent must clear **4.5:1 against
+`--color-base` `#171a1d`**, and whatever sits on top of it
+(`--color-accent-ink`) must clear 4.5:1 against the accent. The current
+orange is 5.60:1 both ways.
 
 ### 9. Photography
 
-Full detail, with sizes and shot direction, in
+The site now publishes **every usable photograph from the old site** — 76
+distinct shots across the nine category galleries. What is missing is quality
+and consistency, not quantity. Full detail in
 [`docs/IMAGES.md`](IMAGES.md). Summary:
 
-- 9 category lead photographs, 1600 × 1200 minimum
-- 24 product photographs, 1200 × 900 minimum
-- **cut-section shots** — the site has none, and they are the most persuasive
-  image type available to an extrusion company
+- **cut-section shots** — a profile sliced square-on beside a steel rule. The
+  most persuasive image type available to an extrusion company, and the site
+  has none.
+- 9 category lead photographs, 1600 × 1200 minimum, on a consistent sweep
+- a consistent product set, 1200 × 900 minimum, shot in one session
 - optional plant and process frames for About and Capabilities
 
-Two current images are below standard: the Door Rubber category lead (750 × 750,
-and the only category without its own lead photo) and the windshield profile
-tile (500 × 500).
+Backgrounds across the inherited library are inconsistent — white sweep, grey
+seamless, shop floor, steel bench, wooden desk — which is why gallery tiles
+sit `object-contain` on a panel rather than bleeding to the edge.
 
 ### 10. Real die drawings — optional
 

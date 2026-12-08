@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/layout/PageHeader";
+import CategoryGallery from "@/components/products/CategoryGallery";
 import ProductTile from "@/components/products/ProductTile";
 import ProfileArt from "@/components/profiles/ProfileArt";
 import CtaBand from "@/components/sections/CtaBand";
@@ -122,6 +123,12 @@ export default async function CategoryPage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      {/* Every photograph published for this family */}
+      <CategoryGallery
+        photos={category.gallery}
+        categoryName={category.name}
+      />
 
       {/* Where it is used */}
       {related.length ? (
