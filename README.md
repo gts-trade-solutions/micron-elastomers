@@ -97,26 +97,37 @@ config file.
 
 ### Colour
 
-Charcoal because that is the colour of EPDM. Contrast measured against
+Graphite because that is the colour of EPDM. Contrast measured against
 `--color-base`.
 
 | Token | Value | Contrast | Used for |
 | --- | --- | --- | --- |
-| `--color-base` | `#0a0b0c` | — | Page |
-| `--color-surface` | `#111315` | — | Bands, cards |
-| `--color-raised` | `#171a1c` | — | Tiles on a surface |
-| `--color-line` | `#24282b` | — | Hairline rules, grid |
-| `--color-line-strong` | `#343a3e` | — | Emphasised rules |
-| `--color-dim` | `#5f676b` | 3.41:1 | Section numerals, resting line art, **control borders** |
-| `--color-faint` | `#7d8588` | 5.2:1 | Captions, meta |
-| `--color-muted` | `#9ca3a6` | 7.7:1 | Body copy |
-| `--color-ink` | `#f2f1ed` | 17.4:1 | Headlines |
-| `--color-accent` | `#ff5a1f` | 6.3:1 | One accent, used sparingly |
+| `--color-base` | `#171a1d` | — | Page |
+| `--color-surface` | `#1e2225` | — | Bands, cards |
+| `--color-raised` | `#252a2d` | — | Tiles on a surface |
+| `--color-line` | `#31373b` | — | Hairline rules, grid |
+| `--color-line-strong` | `#424a4e` | — | Emphasised rules |
+| `--color-dim` | `#6b767a` | 3.74:1 | Section numerals, resting line art, **control borders** |
+| `--color-faint` | `#8d9699` | 5.79:1 | Captions, meta |
+| `--color-muted` | `#a5acaf` | 7.59:1 | Body copy |
+| `--color-ink` | `#f2f1ed` | 15.46:1 | Headlines |
+| `--color-accent` | `#ff5a1f` | 5.60:1 | One accent, used sparingly |
+
+The base started at `#0a0b0c`, near-black. That read as a void across a long
+scroll, so the whole ramp was lifted together — base luminance 0.33% → 1.01%,
+roughly three times lighter — keeping every relationship intact. The tightest
+pair on the site is `faint` on `raised` at 4.80:1; all 16 foreground/ground
+pairs clear AA.
 
 `--color-dim` exists for a specific reason: `--color-line-strong` sits at
-1.7:1, which is fine for a hairline and fails WCAG 1.4.11 the moment it
+1.8:1, which is fine for a hairline and fails WCAG 1.4.11 the moment it
 outlines something a buyer has to find and click. Every interactive border on
 the site uses `dim`, not `line-strong`.
+
+Changing the base means changing four other things that cannot read a CSS
+variable: `themeColor` in [`app/layout.tsx`](app/layout.tsx), the `<rect>` in
+[`app/icon.svg`](app/icon.svg), and `BASE`/`MUTED`/`LINE` in
+[`app/opengraph-image.tsx`](app/opengraph-image.tsx).
 
 ### Type
 

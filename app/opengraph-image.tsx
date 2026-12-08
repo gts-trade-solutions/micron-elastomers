@@ -16,10 +16,10 @@ export const alt = `${company.name} — ${hero.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BASE = "#0a0b0c";
+const BASE = "#171a1d";
 const INK = "#f2f1ed";
-const MUTED = "#9ca3a6";
-const LINE = "#24282b";
+const MUTED = "#a5acaf";
+const LINE = "#31373b";
 const ACCENT = "#ff5a1f";
 
 export default function OpengraphImage() {

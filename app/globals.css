@@ -10,34 +10,41 @@
    ══════════════════════════════════════════════════════════════════════ */
 @theme {
   /* ── Colour ──────────────────────────────────────────────────────────
-     Contrast against --color-base (verified, WCAG 2.1):
-       ink 17.4:1 · muted 7.7:1 · faint 5.2:1 · accent 6.3:1
-       accent-ink on accent 6.3:1
-     All pass AA for normal text; ink and muted pass AAA.             */
-  --color-base: #0a0b0c;
-  --color-surface: #111315;
-  --color-raised: #171a1c;
+     Graphite, not black. The base was #0a0b0c, which photographed well in
+     isolation and read as a void across a long scroll — a product page is
+     not a cinema. Every step of the ramp is lifted together so the
+     relationships hold: base luminance goes 0.33% → 1.01%, roughly three
+     times lighter, and the page still reads as the colour of EPDM.
 
-  --color-line: #24282b;
-  --color-line-strong: #343a3e;
+     Contrast against --color-base (verified, WCAG 2.1):
+       ink 15.5:1 · muted 7.6:1 · faint 5.7:1 · accent 5.6:1
+       accent-ink on accent 5.6:1
+     All pass AA for normal text; ink and muted pass AAA. The tightest
+     pair on the whole site is faint on raised at 4.7:1.             */
+  --color-base: #171a1d;
+  --color-surface: #1e2225;
+  --color-raised: #252a2d;
+
+  --color-line: #31373b;
+  --color-line-strong: #424a4e;
 
   --color-ink: #f2f1ed;
-  --color-muted: #9ca3a6;
-  --color-faint: #7d8588;
+  --color-muted: #a5acaf;
+  --color-faint: #8d9699;
 
   /* Recessive ink. Three jobs: the large section numerals, the resting
      state of the profile line art, and the border of any interactive
-     control. 3.41:1 on base and 3.23:1 on surface, so it clears the 3:1
+     control. 3.74:1 on base and 3.43:1 on surface, so it clears the 3:1
      threshold that WCAG applies to large text (1.4.3), meaningful
      graphics and control boundaries (1.4.11) alike.
 
      The two gridline colours below are for hairline rules only. They are
      far too dark to carry text or to outline a control a buyer has to
      find and click. */
-  --color-dim: #5f676b;
+  --color-dim: #6b767a;
 
   --color-accent: #ff5a1f;
-  --color-accent-ink: #0a0b0c;
+  --color-accent-ink: #171a1d;
 
   /* ── Type ──────────────────────────────────────────────────────────── */
   --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui,
