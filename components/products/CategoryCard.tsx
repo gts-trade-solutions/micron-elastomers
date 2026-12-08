@@ -7,9 +7,10 @@ import type { ProductCategory } from "@/content/products";
  * A product category: the real extrusion, stamped with its cross-section.
  *
  * The photograph carries the card, because a buyer wants to see the goods —
- * the drawing alone reads as a concept rather than a product line. The
- * cross-section stays as a corner stamp, in its own solid box so it keeps
- * contrast over a light photograph as well as a dark one.
+ * the drawing alone reads as a concept rather than a product line. So the
+ * photograph is shown whole: no scrim, no overlay text, nothing across it but
+ * the cross-section stamp in the top corner, where every shot in the library
+ * has clear sweep. The index and line count sit on their own band below it.
  *
  * A server component with no client JavaScript. Hover decoration — the photo
  * scaling, the accent rule sweeping across — is plain CSS behind Tailwind's
@@ -30,7 +31,10 @@ export default function CategoryCard({
       data-cursor-label="View"
       className="group flex h-full flex-col border border-line bg-surface transition-colors duration-base ease-out-quart hover:border-line-strong"
     >
-      {/* Artwork. Fixed aspect so the grid never reflows as the page settles. */}
+      {/* Artwork. Fixed aspect so the grid never reflows as the page settles.
+          Nothing is drawn over the photograph itself: these are product shots
+          whose subject runs to the bottom edge of the frame, and anything laid
+          on top takes a bite out of the goods. */}
       <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-base">
         <Image
           src={category.image}
@@ -41,31 +45,18 @@ export default function CategoryCard({
           className="object-cover transition-transform duration-slow ease-out-expo motion-safe:group-hover:scale-105"
         />
 
-        {/* Scrim. The corner labels sit over photographs with white sweeps
-            and shop-floor greys alike, so they need their own ground.
-
-            The first 40% of the band is held fully opaque rather than fading
-            from the very bottom edge. The labels live inside that solid part,
-            so their contrast is against `--color-base` alone and does not
-            depend on what the photograph happens to show behind them — which
-            matters most on the paper theme, where a dark profile shot behind a
-            partly-transparent light scrim would otherwise drag the small label
-            text to about 4.3:1, under the 4.5:1 floor. */}
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-base from-40% to-transparent"
-        />
-
         {/* Accent rule, sweeping in from the left on hover. */}
         <span
           aria-hidden="true"
           className="absolute inset-x-0 top-0 z-10 h-px origin-left scale-x-0 bg-accent transition-transform duration-slow ease-out-expo motion-safe:group-hover:scale-x-100"
         />
 
-        {/* Drawing stamp: the section this family is built around. */}
+        {/* Drawing stamp: the section this family is built around. Kept in the
+            top corner, where every photograph in the library has clear sweep
+            rather than product. */}
         <span
           aria-hidden="true"
-          className="absolute top-4 right-4 flex size-14 items-center justify-center border border-line-strong bg-base/90 p-2.5 backdrop-blur-sm"
+          className="absolute top-4 right-4 flex size-14 items-center justify-center border border-line-strong bg-base/90 p-2.5"
         >
           <ProfileArt
             id={category.profile}
@@ -74,11 +65,18 @@ export default function CategoryCard({
             className="h-full w-auto text-muted transition-colors duration-slow ease-out-expo group-hover:text-accent"
           />
         </span>
+      </div>
 
-        <span className="label absolute bottom-4 left-5 z-10 text-faint tabular-nums">
+      {/* Data strip. These two labels used to float over the photograph on a
+          scrim, which meant a soft wash across the bottom of every product.
+          On their own band they read against a flat `--color-base` in both
+          themes — 5.07:1 on paper, 5.79:1 on charcoal — and the photograph
+          above is left completely alone. */}
+      <div className="flex items-center justify-between border-b border-line bg-base px-5 py-3">
+        <span className="label text-faint tabular-nums">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="label absolute right-5 bottom-4 z-10 text-faint">
+        <span className="label text-faint">
           {category.items.length}{" "}
           {category.items.length === 1 ? "line" : "lines"}
         </span>
