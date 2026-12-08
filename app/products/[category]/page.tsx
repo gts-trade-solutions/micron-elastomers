@@ -93,42 +93,47 @@ export default async function CategoryPage({ params }: Props) {
       />
 
       {/* Standard lines */}
-      <section aria-labelledby="lines-heading" className="py-section">
-        <div className="shell">
-          <div className="rule mb-8" />
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <h2 id="lines-heading" className="text-display-3 text-ink">
-              Standard lines
-            </h2>
-            <p className="label text-faint">
-              Tap a line to enquire with the section pre-filled
-            </p>
+      {/* The catalogue half of the page: the product grid and every
+          photograph for the family, on paper. One wrapper rather than two,
+          so there is no seam where the grid hands over to the gallery. */}
+      <div data-theme="paper" className="border-y border-line">
+        <section aria-labelledby="lines-heading" className="py-section">
+          <div className="shell">
+            <div className="rule mb-8" />
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+              <h2 id="lines-heading" className="text-display-3 text-ink">
+                Standard lines
+              </h2>
+              <p className="label text-faint">
+                Tap a line to enquire with the section pre-filled
+              </p>
+            </div>
+
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {category.items.map((item, index) => (
+                <Reveal
+                  key={item.name}
+                  as="li"
+                  index={index % 3}
+                  className="h-full"
+                >
+                  <ProductTile
+                    item={item}
+                    categoryName={category.name}
+                    index={index}
+                  />
+                </Reveal>
+              ))}
+            </ul>
           </div>
+        </section>
 
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {category.items.map((item, index) => (
-              <Reveal
-                key={item.name}
-                as="li"
-                index={index % 3}
-                className="h-full"
-              >
-                <ProductTile
-                  item={item}
-                  categoryName={category.name}
-                  index={index}
-                />
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Every photograph published for this family */}
-      <CategoryGallery
-        photos={category.gallery}
-        categoryName={category.name}
-      />
+        {/* Every photograph published for this family */}
+        <CategoryGallery
+          photos={category.gallery}
+          categoryName={category.name}
+        />
+      </div>
 
       {/* Where it is used */}
       {related.length ? (

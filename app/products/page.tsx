@@ -49,9 +49,12 @@ export default function ProductsPage() {
         ]}
       />
 
-      <section aria-labelledby="families-heading" className="py-section">
+      <section
+        aria-labelledby="families-heading"
+        data-theme="paper"
+        className="border-y border-line py-section"
+      >
         <div className="shell">
-          <div className="rule mb-8" />
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <h2 id="families-heading" className="text-display-3 text-ink">
               Profile families

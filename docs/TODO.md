@@ -66,7 +66,7 @@ after — search engines will have crawled by then.
 
 The form works end to end today: it validates, uploads, returns a real success
 state and the route answers with correct status codes. What it does **not** do
-is deliver the enquiry — it logs a summary (and file *metadata* only, never the
+is deliver the enquiry — it logs a summary (and file _metadata_ only, never the
 file bytes) and prints:
 
 ```
@@ -91,12 +91,12 @@ Supply:
 **File:** [`content/home.ts`](../content/home.ts) → `home.stats`
 **Now:** four dashed chips in the About section
 
-| Label | Needs |
-| --- | --- |
-| Years in operation | A number the company is happy to stand behind |
-| Profiles in production | Approximate is fine, e.g. `450+` |
-| Extrusion lines | Count of production lines |
-| Monthly output | Tonnes per month |
+| Label                  | Needs                                         |
+| ---------------------- | --------------------------------------------- |
+| Years in operation     | A number the company is happy to stand behind |
+| Profiles in production | Approximate is fine, e.g. `450+`              |
+| Extrusion lines        | Count of production lines                     |
+| Monthly output         | Tonnes per month                              |
 
 Set `value`, adjust `suffix`, delete `todo: true`. The figures count up when
 scrolled into view.
@@ -115,12 +115,12 @@ stats row. An empty stats row is worse than no stats row.
 **File:** [`content/capabilities.ts`](../content/capabilities.ts)
 **Now:** seven dashed chips across the four capability cards
 
-| Capability | Fields needed |
-| --- | --- |
-| Profile extrusion | Section range (mm), dimensional tolerance |
-| Microwave curing | Line speed, compounds run (EPDM, NBR, silicone …) |
-| Corner moulding | Corner angles offered, joint type (moulded / vulcanised) |
-| Custom profile development | Lead time from approved drawing to first sample |
+| Capability                 | Fields needed                                            |
+| -------------------------- | -------------------------------------------------------- |
+| Profile extrusion          | Section range (mm), dimensional tolerance                |
+| Microwave curing           | Line speed, compounds run (EPDM, NBR, silicone …)        |
+| Corner moulding            | Corner angles offered, joint type (moulded / vulcanised) |
+| Custom profile development | Lead time from approved drawing to first sample          |
 
 These are the numbers an OEM engineer actually scans for. They are the highest
 value content on this list after the contact details — a procurement manager
@@ -133,26 +133,39 @@ comparing three suppliers will compare these fields and nothing else.
 120 × 120 PNG rendered at 24px beside the name set in Archivo
 
 The bitmap has a genuinely transparent background, so it sits on the charcoal
-without a plate. It is sharp at 24px and nowhere near sharp enough for
+without a plate. The header stays charcoal on every route, so the mark is never
+asked to sit on the light catalogue blocks. It is sharp at 24px and nowhere near sharp enough for
 anything larger or for print. Supply **SVG or EPS**.
 
 **There is also a colour decision here.** The mark is blue; the site's accent
 is orange. At 24px in the header the clash is mild, but a larger logo would
 make it obvious. Three ways out, in order of preference:
 
-1. **Change the accent to the brand blue.** One line —
-   `--color-accent` in [`app/globals.css`](../app/globals.css) — plus
-   `--color-accent-ink` and the four values listed in the README that cannot
-   read a CSS variable. This is the honest option: the company already has a
-   brand colour and the site should use it.
+1. **Change the accent to the brand blue.** Two lines now, not one —
+   `--color-accent` and `--color-accent-ink` in the `@theme` block of
+   [`app/globals.css`](../app/globals.css), **and the same pair again inside
+   the `[data-theme="paper"]` block below it**, plus the four values listed in
+   the README that cannot read a CSS variable. This is the honest option: the
+   company already has a brand colour and the site should use it.
 2. **Supply a monochrome version of the mark** for dark backgrounds, and keep
    the orange.
 3. **Leave it.** Defensible while the mark stays small.
 
-A quick note on option 1: any new accent must clear **4.5:1 against
-`--color-base` `#171a1d`**, and whatever sits on top of it
-(`--color-accent-ink`) must clear 4.5:1 against the accent. The current
-orange is 5.60:1 both ways.
+A quick note on option 1. The site now runs two colour ramps — charcoal for
+the narrative sections, light paper for the product catalogue — so a new
+accent has to clear **4.5:1 on both grounds**:
+
+| Must clear 4.5:1     | Against                         |
+| -------------------- | ------------------------------- |
+| accent as text       | `#171a1d` (dark base)           |
+| accent as text       | `#f4f3ef` (paper base)          |
+| `--color-accent-ink` | the accent itself, in each ramp |
+
+One hue will rarely satisfy both, which is why the orange is already split:
+`#ff5a1f` on charcoal (5.60:1) and a darker `#b83a08` on paper (5.19:1). Expect
+a brand blue to need the same treatment — a lighter tint for charcoal and a
+deeper one for paper. Budget for the darker variant when you send the brand
+sheet; a single hex will not cover the site.
 
 ### 9. Photography
 
@@ -191,13 +204,13 @@ site's entire visual language becomes genuinely its own catalogue.
 The previous commit (`5a18065`) carried a factsheet scraped from the company's
 IndiaMART listing, which is **not used anywhere on this site**:
 
-| Fact | Value on IndiaMART |
-| --- | --- |
-| Employees | 11 to 25 people |
-| Annual turnover | ₹5–25 Cr |
-| Size of premises | 10,800 sq ft |
-| GST registration date | 01-07-2017 |
-| Legal status | Limited company |
+| Fact                  | Value on IndiaMART |
+| --------------------- | ------------------ |
+| Employees             | 11 to 25 people    |
+| Annual turnover       | ₹5–25 Cr           |
+| Size of premises      | 10,800 sq ft       |
+| GST registration date | 01-07-2017         |
+| Legal status          | Limited company    |
 
 It is omitted because it was not in the brief's verified facts and because an
 employee count and turnover band are the kind of detail a buyer may read as
@@ -245,22 +258,22 @@ Currently in the footer only, as specified:
 
 ## Quick reference
 
-| # | Item | File | Blocks launch |
-| --- | --- | --- | --- |
-| 1 | Phone | `content/company.ts` | Yes |
-| 2 | Email | `content/company.ts` | Yes |
-| 3 | WhatsApp number | `content/company.ts` | Yes |
-| 4 | `NEXT_PUBLIC_SITE_URL` | Vercel env | Yes |
-| 5 | Email provider | `app/api/enquiry/route.ts` | Yes |
-| 6 | Four About stats | `content/home.ts` | No |
-| 7 | Capability specs ×7 | `content/capabilities.ts` | No |
-| 8 | Vector logo | `components/layout/Wordmark.tsx` | No |
-| 9 | Photography | `content/products.ts` | No |
-| 10 | Real die drawings | `components/profiles/profiles.ts` | No |
-| 11 | IndiaMART factsheet — publish or not | decision | No |
-| 12 | ISO certificate — verify and publish | decision | No |
-| 13 | Photograph provenance — confirm ownership | `content/products.ts` | No |
-| 14 | GST / CIN still current | `content/company.ts` | No |
+| #   | Item                                      | File                              | Blocks launch |
+| --- | ----------------------------------------- | --------------------------------- | ------------- |
+| 1   | Phone                                     | `content/company.ts`              | Yes           |
+| 2   | Email                                     | `content/company.ts`              | Yes           |
+| 3   | WhatsApp number                           | `content/company.ts`              | Yes           |
+| 4   | `NEXT_PUBLIC_SITE_URL`                    | Vercel env                        | Yes           |
+| 5   | Email provider                            | `app/api/enquiry/route.ts`        | Yes           |
+| 6   | Four About stats                          | `content/home.ts`                 | No            |
+| 7   | Capability specs ×7                       | `content/capabilities.ts`         | No            |
+| 8   | Vector logo                               | `components/layout/Wordmark.tsx`  | No            |
+| 9   | Photography                               | `content/products.ts`             | No            |
+| 10  | Real die drawings                         | `components/profiles/profiles.ts` | No            |
+| 11  | IndiaMART factsheet — publish or not      | decision                          | No            |
+| 12  | ISO certificate — verify and publish      | decision                          | No            |
+| 13  | Photograph provenance — confirm ownership | `content/products.ts`             | No            |
+| 14  | GST / CIN still current                   | `content/company.ts`              | No            |
 
 Items 1–5 are roughly an hour of work once the values exist. Items 6–7 are the
 ones that change whether an engineer believes the company can make their part.

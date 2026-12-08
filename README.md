@@ -28,8 +28,8 @@ locally — the one environment variable is optional in development.
 
 ### Environment
 
-| Variable | Needed for | Default |
-| --- | --- | --- |
+| Variable               | Needed for                                   | Default                 |
+| ---------------------- | -------------------------------------------- | ----------------------- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, Open Graph, sitemap, JSON-LD | `http://localhost:3000` |
 
 Set it to the live origin (no trailing slash) before the first production
@@ -42,13 +42,13 @@ server code at runtime is `POST /api/enquiry`.
 
 ## Routes
 
-| Route | Rendering | What it is |
-| --- | --- | --- |
-| `/` | Static | The deliverable. One long scroll, eight sections. |
-| `/products` | Static | All 9 categories plus the profile families. |
+| Route                  | Rendering       | What it is                                                      |
+| ---------------------- | --------------- | --------------------------------------------------------------- |
+| `/`                    | Static          | The deliverable. One long scroll, eight sections.               |
+| `/products`            | Static          | All 9 categories plus the profile families.                     |
 | `/products/[category]` | Static, 9 pages | One template, `generateStaticParams` + `dynamicParams = false`. |
-| `/contact` | Static | Enquiry form and direct contact details. |
-| `/api/enquiry` | Node runtime | Validates and logs. **Does not send email yet** — see TODO 5. |
+| `/contact`             | Static          | Enquiry form and direct contact details.                        |
+| `/api/enquiry`         | Node runtime    | Validates and logs. **Does not send email yet** — see TODO 5.   |
 
 ---
 
@@ -58,15 +58,15 @@ server code at runtime is `POST /api/enquiry`.
 [`content/`](content/), shaped so it can move to a CMS without touching the
 rendering layer.
 
-| File | Holds |
-| --- | --- |
-| [`content/company.ts`](content/company.ts) | Name, address, GST, CIN, contact person, phone/email/WhatsApp |
-| [`content/products.ts`](content/products.ts) | 9 categories, 24 items, images, intros, profile assignments |
-| [`content/industries.ts`](content/industries.ts) | The 5 industries served |
-| [`content/capabilities.ts`](content/capabilities.ts) | 4 capabilities and their spec rows |
-| [`content/process.ts`](content/process.ts) | The 6 process steps |
-| [`content/home.ts`](content/home.ts) | Hero lines, about copy, stats, CTA band, section numbers |
-| [`content/site.ts`](content/site.ts) | Nav, metadata defaults |
+| File                                                 | Holds                                                         |
+| ---------------------------------------------------- | ------------------------------------------------------------- |
+| [`content/company.ts`](content/company.ts)           | Name, address, GST, CIN, contact person, phone/email/WhatsApp |
+| [`content/products.ts`](content/products.ts)         | 9 categories, 24 items, images, intros, profile assignments   |
+| [`content/industries.ts`](content/industries.ts)     | The 5 industries served                                       |
+| [`content/capabilities.ts`](content/capabilities.ts) | 4 capabilities and their spec rows                            |
+| [`content/process.ts`](content/process.ts)           | The 6 process steps                                           |
+| [`content/home.ts`](content/home.ts)                 | Hero lines, about copy, stats, CTA band, section numbers      |
+| [`content/site.ts`](content/site.ts)                 | Nav, metadata defaults                                        |
 
 Import from the barrel: `import { company, categories } from "@/content"`.
 
@@ -90,28 +90,31 @@ visibly empty. **Filling a chip is a one-line edit: replace the value and delete
 
 ## Design tokens
 
-Single source of truth: the `@theme` block in
-[`app/globals.css`](app/globals.css). Tailwind v4 generates the utilities, so
-`--color-accent` becomes `text-accent`, `bg-accent`, `border-accent` with no
-config file.
+Single source of truth: [`app/globals.css`](app/globals.css) — the `@theme`
+block for the defaults, and one `[data-theme="paper"]` block that overrides the
+colours on a subtree. Tailwind v4 generates the utilities, so `--color-accent`
+becomes `text-accent`, `bg-accent`, `border-accent` with no config file.
 
 ### Colour
 
-Graphite because that is the colour of EPDM. Contrast measured against
+Two ramps. Graphite for the narrative, because that is the colour of EPDM; a
+light paper ramp for the catalogue, because black profiles need a light ground
+to be legible as products. The dark ramp is the default and is the one below;
+the paper ramp is described after it. Contrast measured against
 `--color-base`.
 
-| Token | Value | Contrast | Used for |
-| --- | --- | --- | --- |
-| `--color-base` | `#171a1d` | — | Page |
-| `--color-surface` | `#1e2225` | — | Bands, cards |
-| `--color-raised` | `#252a2d` | — | Tiles on a surface |
-| `--color-line` | `#31373b` | — | Hairline rules, grid |
-| `--color-line-strong` | `#424a4e` | — | Emphasised rules |
-| `--color-dim` | `#6b767a` | 3.74:1 | Section numerals, resting line art, **control borders** |
-| `--color-faint` | `#8d9699` | 5.79:1 | Captions, meta |
-| `--color-muted` | `#a5acaf` | 7.59:1 | Body copy |
-| `--color-ink` | `#f2f1ed` | 15.46:1 | Headlines |
-| `--color-accent` | `#ff5a1f` | 5.60:1 | One accent, used sparingly |
+| Token                 | Value     | Contrast | Used for                                                |
+| --------------------- | --------- | -------- | ------------------------------------------------------- |
+| `--color-base`        | `#171a1d` | —        | Page                                                    |
+| `--color-surface`     | `#1e2225` | —        | Bands, cards                                            |
+| `--color-raised`      | `#252a2d` | —        | Tiles on a surface                                      |
+| `--color-line`        | `#31373b` | —        | Hairline rules, grid                                    |
+| `--color-line-strong` | `#424a4e` | —        | Emphasised rules                                        |
+| `--color-dim`         | `#6b767a` | 3.74:1   | Section numerals, resting line art, **control borders** |
+| `--color-faint`       | `#8d9699` | 5.79:1   | Captions, meta                                          |
+| `--color-muted`       | `#a5acaf` | 7.59:1   | Body copy                                               |
+| `--color-ink`         | `#f2f1ed` | 15.46:1  | Headlines                                               |
+| `--color-accent`      | `#ff5a1f` | 5.60:1   | One accent, used sparingly                              |
 
 The base started at `#0a0b0c`, near-black. That read as a void across a long
 scroll, so the whole ramp was lifted together — base luminance 0.33% → 1.01%,
@@ -129,18 +132,70 @@ variable: `themeColor` in [`app/layout.tsx`](app/layout.tsx), the `<rect>` in
 [`app/icon.svg`](app/icon.svg), and `BASE`/`MUTED`/`LINE` in
 [`app/opengraph-image.tsx`](app/opengraph-image.tsx).
 
+### The second ramp: `data-theme="paper"`
+
+Charcoal is right for the story — the hero, the capabilities, the process, the
+about. It is wrong for the catalogue. Every product photograph is black EPDM
+shot against a light sweep, so on a charcoal page the profiles disappear into
+their own ground and the white sweep reads as a hole punched in the page. The
+site therefore runs two ramps, dark for the narrative and light for the goods.
+
+`[data-theme="paper"]` redefines the same ten colour variables on a subtree.
+Because Tailwind v4 emits every colour utility as `var(--color-*)` — `.bg-base`
+is literally `background-color: var(--color-base)` — one attribute flips an
+entire block with **no component changes and no second set of classes**. The
+same `CategoryCard` renders correctly in both.
+
+| Token                 | Dark      | Paper     | Contrast on paper |
+| --------------------- | --------- | --------- | ----------------- |
+| `--color-base`        | `#171a1d` | `#f4f3ef` | —                 |
+| `--color-surface`     | `#1e2225` | `#ffffff` | —                 |
+| `--color-raised`      | `#252a2d` | `#faf9f6` | —                 |
+| `--color-line`        | `#31373b` | `#e2e0d9` | —                 |
+| `--color-line-strong` | `#424a4e` | `#cbc8bf` | —                 |
+| `--color-dim`         | `#6b767a` | `#6e6a60` | 4.90:1            |
+| `--color-faint`       | `#8d9699` | `#6b675e` | 5.07:1            |
+| `--color-muted`       | `#a5acaf` | `#55524a` | 7.02:1            |
+| `--color-ink`         | `#f2f1ed` | `#17191b` | 15.90:1           |
+| `--color-accent`      | `#ff5a1f` | `#b83a08` | 5.19:1            |
+| `--color-accent-ink`  | `#171a1d` | `#ffffff` | 5.76:1 on accent  |
+
+**The accent had to change.** `#ff5a1f` reaches only 1.9:1 on paper — not a
+near miss, a failure. The obvious darkening to `#d1430c` still gives 4.19:1.
+`#b83a08` is the same hue held down until it clears AA from both sides: 5.19:1
+as text on paper, 5.76:1 for white text on the accent itself. All 16
+foreground/ground pairs in the paper ramp pass, as they do in the dark one.
+
+Three blocks carry the attribute, and nothing else:
+
+| Where                                                                          | What it covers                                                                          |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| [`components/sections/ProductRange.tsx`](components/sections/ProductRange.tsx) | The nine family cards on the home page                                                  |
+| [`app/products/page.tsx`](app/products/page.tsx)                               | The families grid                                                                       |
+| [`app/products/[category]/page.tsx`](app/products/[category]/page.tsx)         | Standard lines **and** the photo gallery, in one wrapper so they read as a single sheet |
+
+Two deliberate exclusions. The sticky header stays outside every paper scope,
+so it is always a dark bar — a header that inverted mid-scroll would flicker on
+every section boundary, and it only turns opaque past 24px, by which point
+every route is showing a dark hero anyway. `/contact` stays dark end to end:
+it sells the company, not the parts.
+
+To flip another block, add `data-theme="paper"` to its outermost element and
+pair it with `border-y border-line` so the handover to charcoal lands on a
+rule rather than a bare edge.
+
 ### Type
 
 Archivo (display) · Inter (body) · IBM Plex Mono (labels and specs). One weight
 each, loaded through `next/font` with `display: swap`.
 
-| Token | Clamp | Line height |
-| --- | --- | --- |
-| `--text-display-1` | `2.25rem → 7rem` | `0.9` |
-| `--text-display-2` | `2.5rem → 5.5rem` | `0.95` |
-| `--text-display-3` | `1.875rem → 3rem` | `1.05` |
-| `--text-lead` | `1.0625rem → 1.375rem` | `1.55` |
-| `--text-label` | `0.6875rem`, `0.14em` tracking | `1` |
+| Token              | Clamp                          | Line height |
+| ------------------ | ------------------------------ | ----------- |
+| `--text-display-1` | `2.25rem → 7rem`               | `0.9`       |
+| `--text-display-2` | `2.5rem → 5.5rem`              | `0.95`      |
+| `--text-display-3` | `1.875rem → 3rem`              | `1.05`      |
+| `--text-lead`      | `1.0625rem → 1.375rem`         | `1.55`      |
+| `--text-label`     | `0.6875rem`, `0.14em` tracking | `1`         |
 
 `display-1` is capped at `7rem` rather than something more theatrical because
 at `11vw` the third hero line pushed both calls to action below the fold on a
@@ -149,22 +204,27 @@ at `11vw` the third hero line pushed both calls to action below the fold on a
 ### Space and motion
 
 ```css
---spacing-gutter:  clamp(1.25rem, 4vw, 4rem);   /* page edge */
---spacing-section: clamp(4rem, 7.5vw, 8.5rem);  /* py-section */
+--spacing-gutter: clamp(1.25rem, 4vw, 4rem); /* page edge */
+--spacing-section: clamp(4rem, 7.5vw, 8.5rem); /* py-section */
 
---ease-out-expo:      cubic-bezier(0.16, 1, 0.3, 1);    /* entrances */
---ease-in-out-quint:  cubic-bezier(0.83, 0, 0.17, 1);   /* pins, page changes */
---ease-out-quart:     cubic-bezier(0.25, 1, 0.5, 1);    /* hovers */
+--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* entrances */
+--ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1); /* pins, page changes */
+--ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /* hovers */
 
---duration-fast: 180ms;  --duration-base: 400ms;
---duration-slow: 700ms;  --duration-draw: 1400ms;
+--duration-fast: 180ms;
+--duration-base: 400ms;
+--duration-slow: 700ms;
+--duration-draw: 1400ms;
 ```
 
 ### Changing the accent
 
-One line. `--color-accent` and its `--color-accent-ink` partner (the text
-colour that sits *on* the accent) are the only two values to touch. Keep the
-pair above 4.5:1 or the primary button fails AA.
+Two lines, not one — there is an accent per ramp. Set `--color-accent` and its
+`--color-accent-ink` partner (the text colour that sits _on_ the accent) in the
+`@theme` block, then set the pair again inside `[data-theme="paper"]`. Keep
+both pairs above 4.5:1 in both directions, or the primary button fails AA on
+one half of the site. A single hue will rarely clear AA on charcoal **and** on
+paper, which is why the two values here differ.
 
 ---
 
@@ -229,15 +289,15 @@ precise about how it is built — because the obvious implementation is slow.
 
 **One-shot animation is CSS. Scroll-linked animation is JavaScript.**
 
-| Effect | Mechanism |
-| --- | --- |
-| Hero line reveal, entrance stagger | CSS `@keyframes`, `--anim-delay` custom property, no JS |
-| Section reveals (fade + 24px rise) | **One** `IntersectionObserver` setting `data-shown`, CSS does the rest |
-| Profile line art drawing | Same observer, `stroke-dashoffset` in CSS |
-| Hero extrusion, Industries pin, Process rail | `motion` + `useScroll` — genuinely scroll-linked |
-| Smooth scrolling | Lenis, `autoRaf`, `lerp: 0.1` |
-| Card hover, cursor label | CSS `motion-safe:` + **one** delegated pointer listener for the page |
-| Marquee | CSS `transform` only |
+| Effect                                       | Mechanism                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------- |
+| Hero line reveal, entrance stagger           | CSS `@keyframes`, `--anim-delay` custom property, no JS                |
+| Section reveals (fade + 24px rise)           | **One** `IntersectionObserver` setting `data-shown`, CSS does the rest |
+| Profile line art drawing                     | Same observer, `stroke-dashoffset` in CSS                              |
+| Hero extrusion, Industries pin, Process rail | `motion` + `useScroll` — genuinely scroll-linked                       |
+| Smooth scrolling                             | Lenis, `autoRaf`, `lerp: 0.1`                                          |
+| Card hover, cursor label                     | CSS `motion-safe:` + **one** delegated pointer listener for the page   |
+| Marquee                                      | CSS `transform` only                                                   |
 
 The reason: the hero's largest text is the LCP element. If it is hidden until a
 motion component hydrates, LCP waits for JavaScript and mobile performance
@@ -271,14 +331,14 @@ Validation lives in [`lib/enquiry.ts`](lib/enquiry.ts) and is imported by
 email, requirement. Optional drawing: `.pdf .dwg .dxf .png .jpg .jpeg .webp`,
 10 MB cap.
 
-| Case | Status |
-| --- | --- |
-| Valid | `200 {ok:true}` |
-| Field errors | `422` with per-field messages |
-| File too large | `413` |
-| Wrong content type | `415` |
-| Unparseable body | `400` |
-| `GET` | `405` |
+| Case               | Status                        |
+| ------------------ | ----------------------------- |
+| Valid              | `200 {ok:true}`               |
+| Field errors       | `422` with per-field messages |
+| File too large     | `413`                         |
+| Wrong content type | `415`                         |
+| Unparseable body   | `400`                         |
+| `GET`              | `405`                         |
 
 The route logs a summary and **file metadata only — never the bytes**, then
 says so in the log:
@@ -302,13 +362,13 @@ the form behind a Suspense boundary.
 
 Measured with Lighthouse 12 against `npm start`, not the dev server.
 
-| | Performance | Accessibility | Best practices | SEO |
-| --- | --- | --- | --- | --- |
-| Desktop, all 4 routes | 100 | 100 | 100 | 100 |
-| Mobile, `/` | 96 | 100 | 100 | 100 |
-| Mobile, `/products` | 91 | 100 | 100 | 100 |
-| Mobile, `/products/[category]` | 91 | 100 | 100 | 100 |
-| Mobile, `/contact` | 92 | 100 | 100 | 100 |
+|                                | Performance | Accessibility | Best practices | SEO |
+| ------------------------------ | ----------- | ------------- | -------------- | --- |
+| Desktop, all 4 routes          | 100         | 100           | 100            | 100 |
+| Mobile, `/`                    | 96          | 100           | 100            | 100 |
+| Mobile, `/products`            | 91          | 100           | 100            | 100 |
+| Mobile, `/products/[category]` | 91          | 100           | 100            | 100 |
+| Mobile, `/contact`             | 92          | 100           | 100            | 100 |
 
 CLS is 0 everywhere — every image sits in a fixed aspect box and no font swap
 moves layout.

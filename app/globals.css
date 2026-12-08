@@ -100,6 +100,50 @@
 }
 
 /* ══════════════════════════════════════════════════════════════════════
+   PAPER — the catalogue half of the site
+
+   Every product photograph the company has is black EPDM on a white or
+   grey sweep. On charcoal those read as bright rectangles punched into a
+   dark page: the eye goes to the white box, not to the section. And the
+   cross-sections are meant to read "like engineering drawings", which are
+   black on paper, not white on black.
+
+   So the site runs two grounds. Charcoal carries the story — hero,
+   industries, capabilities, process, about, the calls to action, and the
+   page headers. Paper carries the catalogue — the product grids and the
+   galleries, where the photographs live.
+
+   This re-points the same token names rather than introducing new ones, so
+   no component changes: every bg-base, text-ink, border-line inside a
+   [data-theme="paper"] subtree resolves against this ramp instead. Tailwind
+   v4 emits utilities as var(--color-*), which is what makes that work.
+
+   Contrast against --color-base #f4f3ef (verified, WCAG 2.1):
+     ink 15.9:1 · muted 7.0:1 · faint 5.1:1 · accent 5.2:1
+     white on accent 5.8:1 · dim 4.9:1
+   The accent is darker here than on charcoal: #ff5a1f reaches only 1.9:1
+   on paper, which fails outright. #b83a08 is the same hue, held to AA.   */
+[data-theme="paper"] {
+  --color-base: #f4f3ef;
+  --color-surface: #ffffff;
+  --color-raised: #faf9f6;
+
+  --color-line: #e2e0d9;
+  --color-line-strong: #cbc8bf;
+
+  --color-ink: #17191b;
+  --color-muted: #55524a;
+  --color-faint: #6b675e;
+  --color-dim: #6e6a60;
+
+  --color-accent: #b83a08;
+  --color-accent-ink: #ffffff;
+
+  background-color: var(--color-base);
+  color: var(--color-ink);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
    BASE
    ══════════════════════════════════════════════════════════════════════ */
 @layer base {

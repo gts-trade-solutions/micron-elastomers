@@ -42,10 +42,18 @@ export default function CategoryCard({
         />
 
         {/* Scrim. The corner labels sit over photographs with white sweeps
-            and shop-floor greys alike, so they need their own ground. */}
+            and shop-floor greys alike, so they need their own ground.
+
+            The first 40% of the band is held fully opaque rather than fading
+            from the very bottom edge. The labels live inside that solid part,
+            so their contrast is against `--color-base` alone and does not
+            depend on what the photograph happens to show behind them — which
+            matters most on the paper theme, where a dark profile shot behind a
+            partly-transparent light scrim would otherwise drag the small label
+            text to about 4.3:1, under the 4.5:1 floor. */}
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-base via-base/70 to-transparent"
+          className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-base from-40% to-transparent"
         />
 
         {/* Accent rule, sweeping in from the left on hover. */}

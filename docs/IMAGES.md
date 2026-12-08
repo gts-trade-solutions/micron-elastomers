@@ -19,7 +19,7 @@ photography is still worth commissioning.
 
 **The source site serves the same photograph under up to five names.** One
 shot appears as `cat-automotive-profiles.jpg`, `hero-bus-door.jpg`,
-`automotive-rubber-profiles-2.jpg`, `bus-body-door-profiles.jpg` *and*
+`automotive-rubber-profiles-2.jpg`, `bus-body-door-profiles.jpg` _and_
 `bus-body-profiles-3.jpg` — byte for byte identical. Another appears four
 times. Deduplication was done by perceptual hash, not filename, so visually
 identical re-encodes were caught too. Without it, the galleries would show the
@@ -27,30 +27,30 @@ same profile three times in a row and look broken.
 
 ## Where images are used
 
-| Place | Treatment | Count |
-| --- | --- | --- |
-| Category card — home, Product range | `4 / 3`, `object-cover`, cross-section stamp | 9 |
-| Category card — `/products` | same component | 9 |
-| Product tile — `/products/[category]` | `4 / 3`, `object-contain` | 24 |
-| **Category gallery — `/products/[category]`** | **`1 / 1`, `object-contain`, lazy** | **76** |
-| Header and footer logo | `24 × 24`, `next/image` | 1 |
-| Open Graph card | drawn at build time | — |
-| Favicon | SVG line art | — |
+| Place                                         | Treatment                                    | Count  |
+| --------------------------------------------- | -------------------------------------------- | ------ |
+| Category card — home, Product range           | `4 / 3`, `object-cover`, cross-section stamp | 9      |
+| Category card — `/products`                   | same component                               | 9      |
+| Product tile — `/products/[category]`         | `4 / 3`, `object-contain`                    | 24     |
+| **Category gallery — `/products/[category]`** | **`1 / 1`, `object-contain`, lazy**          | **76** |
+| Header and footer logo                        | `24 × 24`, `next/image`                      | 1      |
+| Open Graph card                               | drawn at build time                          | —      |
+| Favicon                                       | SVG line art                                 | —      |
 
 Photographs per family, in [`content/products.ts`](../content/products.ts) as
 `category.gallery`:
 
-| Family | Photographs |
-| --- | --- |
-| `rubber-products` | 15 |
-| `epdm-rubber-products` | 20 |
-| `automotive-rubber-profiles` | 13 |
-| `rubber-profiles` | 3 |
-| `architectural-gaskets` | 4 |
-| `rubber-beadings` | 8 |
-| `window-profiles-for-railway-industry` | 7 |
-| `epdm-strips` | 3 |
-| `door-rubber` | 3 |
+| Family                                 | Photographs |
+| -------------------------------------- | ----------- |
+| `rubber-products`                      | 15          |
+| `epdm-rubber-products`                 | 20          |
+| `automotive-rubber-profiles`           | 13          |
+| `rubber-profiles`                      | 3           |
+| `architectural-gaskets`                | 4           |
+| `rubber-beadings`                      | 8           |
+| `window-profiles-for-railway-industry` | 7           |
+| `epdm-strips`                          | 3           |
+| `door-rubber`                          | 3           |
 
 A photograph appears in exactly one family. Where the old site filed the same
 shot under several products, it was routed by filename keyword — anything
@@ -62,7 +62,7 @@ Everything that is **not** a product photograph is drawn: the profile
 cross-sections in [`components/profiles/`](../components/profiles/) are
 hand-authored SVG on a `120 × 120` viewBox. The hero, Industries,
 Capabilities, Process, About and CTA sections carry no raster images at all.
-Line art carries *capability*, photography carries *product*.
+Line art carries _capability_, photography carries _product_.
 
 ## Provenance — six photographs are excluded
 
@@ -70,14 +70,14 @@ Line art carries *capability*, photography carries *product*.
 that came from elsewhere. All 114 files were reviewed by eye on contact
 sheets, and these are blocked:
 
-| Photograph | Reason |
-| --- | --- |
-| `products/curtain-wall-gaskets-2.jpg` | Watermarked **"Gaurav Rubber Udyog"** — a different company — over a "Vivo V15Pro" camera stamp |
-| `cat-railway-window-profiles.jpg`, `hero-railway-window.jpg`, `products/epdm-window-profiles-for-railway-industry.png` *(one photograph, three names)* | A third party's swirl watermark behind the profiles |
-| `products/epdm-window-profiles-for-railway-industry.jpeg` | Same swirl watermark |
-| `cat-rubber-profiles.jpg`, `products/epdm-rubber-profiles.jpg` *(one photograph)* | Generic multi-colour catalogue composite that circulates across many rubber suppliers; not identifiably this company's work |
-| `products/epdm-rubber-for-solar-panel.jpg` | A third party's watermark across the whole frame |
-| `products/rubber-profiles-for-automobile-industry-2.jpg` | Contains a car-assembly-plant photograph that is not this company's, and implies a customer relationship nothing here establishes |
+| Photograph                                                                                                                                             | Reason                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `products/curtain-wall-gaskets-2.jpg`                                                                                                                  | Watermarked **"Gaurav Rubber Udyog"** — a different company — over a "Vivo V15Pro" camera stamp                                   |
+| `cat-railway-window-profiles.jpg`, `hero-railway-window.jpg`, `products/epdm-window-profiles-for-railway-industry.png` _(one photograph, three names)_ | A third party's swirl watermark behind the profiles                                                                               |
+| `products/epdm-window-profiles-for-railway-industry.jpeg`                                                                                              | Same swirl watermark                                                                                                              |
+| `cat-rubber-profiles.jpg`, `products/epdm-rubber-profiles.jpg` _(one photograph)_                                                                      | Generic multi-colour catalogue composite that circulates across many rubber suppliers; not identifiably this company's work       |
+| `products/epdm-rubber-for-solar-panel.jpg`                                                                                                             | A third party's watermark across the whole frame                                                                                  |
+| `products/rubber-profiles-for-automobile-industry-2.jpg`                                                                                               | Contains a car-assembly-plant photograph that is not this company's, and implies a customer relationship nothing here establishes |
 
 The files are left on disk rather than deleted, so the evidence survives and
 the decision can be revisited. They are simply not referenced.
@@ -101,17 +101,41 @@ the kind a procurement team checks.
 
 These are published but below the bar:
 
-| File | Problem |
-| --- | --- |
-| `products/wind-shield-rubber-profiles.jpg` | 500 × 500, the smallest file on the site; soft at card width |
+| File                                                | Problem                                                                                                      |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `products/wind-shield-rubber-profiles.jpg`          | 500 × 500, the smallest file on the site; soft at card width                                                 |
 | `products/decoupling-rubber-for-train-railways.jpg` | Shot on a shop floor rather than a sweep, and does double duty as the railway lead and its only product tile |
-| `products/curtain-wall-gaskets.jpg` | Phone snapshot of a hand holding a gasket over a desk; demoted from the category lead to the gallery |
-| `public/images/logo.png` | 120 × 120 bitmap — sharp at the 24px it is rendered at, and nowhere near enough for anything larger |
+| `products/curtain-wall-gaskets.jpg`                 | Phone snapshot of a hand holding a gasket over a desk; demoted from the category lead to the gallery         |
+| `public/images/logo.png`                            | 120 × 120 bitmap — sharp at the 24px it is rendered at, and nowhere near enough for anything larger          |
 
 Backgrounds are inconsistent across the library (white sweep, grey seamless,
 shop floor, steel bench, wooden desk). That is why gallery tiles are
 `object-contain` on a panel rather than `object-cover` bleeding to the edge:
 cropping to fill would cut the section geometry out of half of them.
+
+## Why the catalogue is on a light ground
+
+Worth knowing before anyone commissions a replacement set, because it is a
+constraint on the photography as much as on the design.
+
+Almost every photograph here is **black EPDM on a light sweep**. On the
+charcoal page the site started with, that combination fails twice over: the
+profiles merge into their own background and stop reading as objects, and the
+sweep behind them reads as a hole cut in the page rather than as a studio
+backdrop. Shrinking the images or adding a border does not fix either problem.
+
+So the catalogue blocks run on a light ramp — `data-theme="paper"`, documented
+in the README — while the narrative sections stay charcoal. The products sit
+on near-white, which is the ground they were lit for.
+
+Two consequences for new photography:
+
+- **Keep shooting on a light sweep.** Matching the old library is now also
+  matching the page. A dark-background set would need the catalogue flipped
+  back, and would hit the same legibility problem from the other side.
+- **A consistent sweep tone matters more than it did.** Tiles sit side by side
+  on near-white, so a warm white next to a cool grey next to a wooden desk is
+  visible in a way it was not against charcoal. One session, one backdrop.
 
 ## What the client should supply
 
@@ -127,8 +151,9 @@ In the order it would improve the site most.
 3. **One lead photograph per family, 9 total**, landscape, minimum
    **1600 × 1200**, on a plain mid-grey or white sweep with side lighting so
    the section geometry reads.
-4. **A consistent product set**, minimum **1200 × 900**, shot in one session.
-   Coverage is complete but inherited and visually inconsistent.
+4. **A consistent product set**, minimum **1200 × 900**, shot in one session
+   on a single light sweep. Coverage is complete but inherited and visually
+   inconsistent, and the catalogue now sits on near-white where that shows.
 5. **Plant and process photography** for About and Capabilities: the extrusion
    line running, the microwave curing tunnel, corner moulding, inspection
    against a drawing. Six to eight frames.

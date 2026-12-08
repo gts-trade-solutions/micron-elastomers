@@ -10,7 +10,11 @@ export default function ProductRange() {
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="py-section"
+      // Paper: this block carries nine photographs on an otherwise dark page.
+      // The border is what makes the change of ground read as deliberate
+      // zoning rather than a rendering fault.
+      data-theme="paper"
+      className="border-y border-line py-section"
     >
       <SectionHead
         id="products-heading"
