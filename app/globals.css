@@ -1,53 +1,117 @@
 @import "tailwindcss";
+/* Lenis needs html/body height:auto and a few overscroll rules to coexist
+   with native scrolling. Imported from the package so it stays in step. */
+@import "lenis/dist/lenis.css";
 
-/* ──────────────────────────────────────────────────────────────
-   Design tokens. Light, warm, engineering-clean.
-   Change --color-accent to re-brand the whole site.
-   ────────────────────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════════
+   MICRON ELASTOMERS — DESIGN TOKENS
+   Mood: precise, engineered, industrial. Charcoal is the colour of EPDM.
+   One accent, used sparingly. Thin technical gridlines.
+   ══════════════════════════════════════════════════════════════════════ */
 @theme {
-  --color-page: #f7f6f2;
-  --color-surface: #ffffff;
-  --color-footer: #efede8;
+  /* ── Colour ──────────────────────────────────────────────────────────
+     Contrast against --color-base (verified, WCAG 2.1):
+       ink 17.4:1 · muted 7.7:1 · faint 5.2:1 · accent 6.3:1
+       accent-ink on accent 6.3:1
+     All pass AA for normal text; ink and muted pass AAA.             */
+  --color-base: #0a0b0c;
+  --color-surface: #111315;
+  --color-raised: #171a1c;
 
-  --color-ink: #1b1d1f;
-  --color-muted: #5f6368;
-  --color-line: #e4e2dc;
+  --color-line: #24282b;
+  --color-line-strong: #343a3e;
 
-  --color-accent: #e8590c;
-  --color-accent-dark: #c74a08;
-  --color-accent-soft: #fdf1e9;
+  --color-ink: #f2f1ed;
+  --color-muted: #9ca3a6;
+  --color-faint: #7d8588;
 
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Recessive ink. Three jobs: the large section numerals, the resting
+     state of the profile line art, and the border of any interactive
+     control. 3.41:1 on base and 3.23:1 on surface, so it clears the 3:1
+     threshold that WCAG applies to large text (1.4.3), meaningful
+     graphics and control boundaries (1.4.11) alike.
 
-  --radius-card: 12px;
+     The two gridline colours below are for hairline rules only. They are
+     far too dark to carry text or to outline a control a buyer has to
+     find and click. */
+  --color-dim: #5f676b;
 
-  --shadow-card: 0 1px 2px rgb(27 29 31 / 0.04), 0 4px 16px rgb(27 29 31 / 0.05);
-  --shadow-card-hover: 0 2px 6px rgb(27 29 31 / 0.06),
-    0 18px 40px rgb(27 29 31 / 0.11);
-  --shadow-nav: 0 1px 2px rgb(27 29 31 / 0.04), 0 8px 28px rgb(27 29 31 / 0.07);
+  --color-accent: #ff5a1f;
+  --color-accent-ink: #0a0b0c;
+
+  /* ── Type ──────────────────────────────────────────────────────────── */
+  --font-display: var(--font-archivo), "Archivo", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace,
+    SFMono-Regular, monospace;
+
+  /* The hero headline. Sized so its three fixed lines fit the viewport both
+     ways: the floor keeps the longest line ("profiles, extruded") on one
+     line at 360px, and the ceiling keeps all three lines plus the subhead,
+     buttons and caption inside 100svh on a laptop. 11vw looked commanding in
+     isolation and pushed the call to action off the bottom of the screen. */
+  --text-display-1: clamp(2.25rem, 7.2vw, 7rem);
+  --text-display-1--line-height: 0.9;
+  --text-display-1--letter-spacing: -0.035em;
+  --text-display-1--font-weight: 700;
+
+  --text-display-2: clamp(2.5rem, 6.5vw, 5.5rem);
+  --text-display-2--line-height: 0.95;
+  --text-display-2--letter-spacing: -0.03em;
+  --text-display-2--font-weight: 700;
+
+  --text-display-3: clamp(1.875rem, 3.6vw, 3rem);
+  --text-display-3--line-height: 1.05;
+  --text-display-3--letter-spacing: -0.02em;
+  --text-display-3--font-weight: 600;
+
+  --text-lead: clamp(1.0625rem, 1.5vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.14em;
+
+  /* ── Motion ──────────────────────────────────────────────────────────
+     out-expo    entrances and reveals
+     in-out-quint page and pin transitions
+     out-quart   hovers and small state changes                        */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --duration-fast: 180ms;
+  --duration-base: 400ms;
+  --duration-slow: 700ms;
+  --duration-draw: 1400ms;
+
+  /* ── Space ───────────────────────────────────────────────────────────
+     Page gutter and section rhythm, fluid 360px → 1920px.             */
+  --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
+  --spacing-section: clamp(4rem, 7.5vw, 8.5rem);
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   BASE
+   ══════════════════════════════════════════════════════════════════════ */
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
     border-color: var(--color-line);
   }
 
   html {
-    background-color: var(--color-page);
-    /* Anchor offset so headings clear the sticky nav. */
-    scroll-padding-top: 6rem;
+    background-color: var(--color-base);
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+    /* Anchor targets clear the sticky header. */
+    scroll-padding-top: 6rem;
   }
 
   body {
-    background-color: var(--color-page);
+    background-color: var(--color-base);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -57,52 +121,331 @@
 
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     font-family: var(--font-display);
+    text-wrap: balance;
   }
 
-  /* Visible, high-contrast focus ring for keyboard users. */
+  /* Keyboard focus. High contrast against charcoal, never removed. */
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
 
   ::selection {
     background-color: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-accent-ink);
+  }
+
+  /* Form controls inherit the type system rather than the UA's. */
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  select option {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
   }
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   COMPONENTS
+   ══════════════════════════════════════════════════════════════════════ */
 @layer components {
-  /* Small uppercase eyebrow used above section headings. */
-  .eyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
+  /* Monospace eyebrow / spec label. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
     line-height: 1;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
+
+  /* Page gutter + 12-column grid, used by every section. */
+  .shell {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  /* Thin technical gridline. */
+  .rule {
+    height: 1px;
+    background-color: var(--color-line);
+  }
 }
 
-/* Composited animations: hint the GPU. */
+/* ══════════════════════════════════════════════════════════════════════
+   UTILITIES
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Scroll cue: a hairline that bobs. The one looping animation on the page,
+   and the only reason it is CSS rather than Motion is that a loop driven from
+   JS keeps the main thread busy for as long as the hero is on screen. */
+.js .scroll-cue {
+  animation: bob 1.9s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+/* Compositing hint for elements that animate transform continuously. */
 .gpu {
   will-change: transform;
   transform: translateZ(0);
   backface-visibility: hidden;
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Reduced motion. Handled in CSS rather than by branching the
-   markup, so the server and client render the same tree.
-   ────────────────────────────────────────────────────────────── */
+/* Masked line reveal: each line sits in its own overflow-hidden box. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   ONE-SHOT ANIMATION, WITHOUT JAVASCRIPT
+
+   Everything that plays once — the hero entrance, every section reveal and
+   every self-drawing cross-section — is CSS. Three reasons:
+
+   1. The hero's own animation must not wait for hydration. The largest text
+      block on the page is in there, so gating its first paint on a JS bundle
+      arriving over a mobile connection pushes Largest Contentful Paint out by
+      seconds.
+   2. A one-shot fade does not need a JS animation library per element. The
+      home page has around 35 of them; as CSS they cost nothing to hydrate.
+   3. It degrades honestly. Without JS the content is simply there.
+
+   The '.js' class is added by a tiny inline script before first paint, so
+   elements are only hidden-then-revealed when there is JavaScript to reveal
+   them. Without it, nothing is ever hidden.
+
+   Motion is still used for everything that genuinely needs it: scroll-linked
+   effects, the pinned track, springs, the header, page transitions.
+   ══════════════════════════════════════════════════════════════════════ */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes unmask {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Hero entrance. Plays on load; no observer involved. ──────────────── */
+.js .anim-rise,
+.js .anim-unmask,
+.js .anim-fade {
+  animation-delay: var(--anim-delay, 0ms);
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+.js .anim-rise {
+  animation-name: rise-in;
+  animation-duration: 0.62s;
+}
+
+/* Transform only, no fade: a masked line is already hidden by its clipping
+   parent, and keeping opacity at 1 lets the browser count it as a contentful
+   paint candidate from the first frame. */
+.js .anim-unmask {
+  animation-name: unmask;
+  animation-duration: 0.9s;
+}
+
+.js .anim-fade {
+  animation-name: fade-in;
+  animation-duration: 0.7s;
+}
+
+/* ── Scroll reveal. One shared IntersectionObserver sets data-shown. ──── */
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal]:not([data-shown]) {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+/* ── Self-drawing line art. ───────────────────────────────────────────────
+   Each shape carries pathLength="1", which normalises its geometric length
+   to 1. That makes dasharray and dashoffset resolution-independent, so every
+   stroke draws in the same time whatever its real length — no
+   getTotalLength() measurement, and no JS.
+
+   stroke-dashoffset is the one property here that is not transform or
+   opacity. A line cannot be drawn with either, and these are a handful of
+   short paths that animate once, so the repaint is negligible. */
+[data-draw] [data-stroke] {
+  stroke-dasharray: 1;
+}
+
+.js [data-draw]:not([data-shown]) [data-stroke] {
+  stroke-dashoffset: 1;
+}
+
+.js [data-draw][data-shown] [data-stroke] {
+  animation: draw var(--duration-draw) var(--ease-out-expo) both;
+  animation-delay: var(--draw-delay, 0ms);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Compositing hint for elements that animate transform continuously. */
+.gpu {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Infinite marquee. Pure CSS so server and client markup match and the
+   reduced-motion fallback needs no JS. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+/* One element per name. The separator is generated, not a nested span. */
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.25rem 2rem;
+  white-space: nowrap;
+}
+
+.marquee-item::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: 0.25rem;
+  height: 0.25rem;
+  rotate: 45deg;
+  background-color: var(--color-accent);
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   Handled in CSS wherever possible so the server and client render the
+   same tree. Motion-driven animation is handled by MotionConfig
+   reducedMotion="user", and Lenis by respectReducedMotion.
+   ══════════════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   /* The marquee stands still; let people pan it themselves instead. */
   .marquee-viewport {
     overflow-x: auto;
   }
 
+  .marquee-track,
+  .js .scroll-cue {
+    animation: none;
+  }
+
   .marquee-duplicate {
     display: none;
+  }
+
+  /* Nothing is held back and nothing travels: reveals, the hero entrance and
+     the line art all present themselves finished. */
+  .js [data-reveal]:not([data-shown]),
+  .js [data-draw]:not([data-shown]) [data-stroke] {
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+
+  .js [data-draw][data-shown] [data-stroke],
+  .js .anim-rise,
+  .js .anim-unmask,
+  .js .anim-fade {
+    animation: none;
+  }
+
+  [data-draw] [data-stroke] {
+    stroke-dasharray: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
