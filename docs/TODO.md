@@ -181,6 +181,24 @@ and consistency, not quantity. Full detail in
 - a consistent product set, 1200 × 900 minimum, shot in one session
 - optional plant and process frames for About and Capabilities
 
+**Two cards to re-shoot first.** Every file was scored for resolved detail at
+the size the card actually requests. Seven of the nine family leads are fine.
+Two are soft and cannot be fixed from the existing library — there is no
+better photograph of these products on the old site:
+
+| Family          | Lead now                        | Why it is soft                                                                                     |
+| --------------- | ------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **EPDM Strips** | `cat-epdm-strips.jpg`           | 2000 × 2000 on paper, but upscaled at source — it resolves less detail than its dimensions suggest |
+| **Door Rubber** | `products/container-rubber.jpg` | 750 × 750, so the browser upscales it by about 1.4× to fill the card                               |
+
+Both are published as they are rather than swapped for something sharper but
+wrong: the only sharper strip photograph shows a self-adhesive tape on a
+yellow liner, which is a different product, and every larger door photograph
+either resolves less detail or has a green cross-section graphic drawn over
+it. Two frames would close this — the strip coil and the container seal, on
+the same sweep as the rest, **1600 × 1200 minimum, straight out of the camera
+rather than resized up**.
+
 Backgrounds across the inherited library are inconsistent — white sweep, grey
 seamless, shop floor, steel bench, wooden desk — which is why gallery tiles
 sit `object-contain` on a panel rather than bleeding to the edge.

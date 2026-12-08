@@ -223,7 +223,10 @@ export const productCategories: ProductCategory[] = [
     intro:
       "Gaskets for facade and curtain-wall systems, including wedge and pressure-glazing sections.",
     items: [
-      { name: "EPDM Rubber Gasket", image: "/images/products/epdm-gaskets.jpg" },
+      {
+        name: "EPDM Rubber Gasket",
+        image: "/images/products/epdm-gaskets.jpg",
+      },
       {
         name: "EPDM Gasket for Curtain Wall",
         image: "/images/products/curtain-wall-gaskets-3.jpg",
@@ -269,15 +272,14 @@ export const productCategories: ProductCategory[] = [
     slug: "window-profiles-for-railway-industry",
     name: "Window Profiles for Railway Industry",
     profile: "h-profile",
-    image: "/images/products/decoupling-rubber-for-train-railways.jpg",
+    image: "/images/products/epdm-railway-rubber-gaskets.jpg",
     summary: "EPDM window sections for rolling stock glazing.",
     intro:
       "Window glazing sections for coaches and rolling stock, extruded in EPDM.",
     items: [
       {
         name: "EPDM Window Profiles for Railway Industry",
-        image:
-          "/images/products/decoupling-rubber-for-train-railways.jpg",
+        image: "/images/products/epdm-railway-rubber-gaskets.jpg",
       },
     ],
     gallery: [
@@ -298,9 +300,7 @@ export const productCategories: ProductCategory[] = [
     summary: "Flat and ribbed EPDM strip for sealing and packing.",
     intro:
       "Flat, ribbed and self-adhesive-ready EPDM strip, supplied in coil or cut lengths.",
-    items: [
-      { name: "EPDM Strips", image: "/images/products/epdm-strips.jpg" },
-    ],
+    items: [{ name: "EPDM Strips", image: "/images/products/epdm-strips.jpg" }],
     gallery: [
       "/images/cat-epdm-strips.jpg",
       "/images/products/epdm-door-window-strips.jpg",
@@ -333,14 +333,10 @@ export function getCategory(slug: string): ProductCategory | undefined {
   return productCategories.find((category) => category.slug === slug);
 }
 
-export const categorySlugs = productCategories.map(
-  (category) => category.slug,
-);
+export const categorySlugs = productCategories.map((category) => category.slug);
 
 /** Category names, for the enquiry form's select. */
-export const categoryNames = productCategories.map(
-  (category) => category.name,
-);
+export const categoryNames = productCategories.map((category) => category.name);
 
 /** Every product name, for the marquee. */
 export const allProductNames = productCategories.flatMap((category) =>

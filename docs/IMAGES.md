@@ -101,17 +101,62 @@ the kind a procurement team checks.
 
 These are published but below the bar:
 
-| File                                                | Problem                                                                                                      |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `products/wind-shield-rubber-profiles.jpg`          | 500 × 500, the smallest file on the site; soft at card width                                                 |
-| `products/decoupling-rubber-for-train-railways.jpg` | Shot on a shop floor rather than a sweep, and does double duty as the railway lead and its only product tile |
-| `products/curtain-wall-gaskets.jpg`                 | Phone snapshot of a hand holding a gasket over a desk; demoted from the category lead to the gallery         |
-| `public/images/logo.png`                            | 120 × 120 bitmap — sharp at the 24px it is rendered at, and nowhere near enough for anything larger          |
+| File                                                | Problem                                                                                              |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `products/wind-shield-rubber-profiles.jpg`          | 500 × 500, the smallest file on the site; soft at card width                                         |
+| `cat-epdm-strips.jpg`                               | 2000 × 2000 but soft at source; the EPDM Strips lead. See "Two leads the library cannot fix" below   |
+| `products/container-rubber.jpg`                     | 750 × 750, upscaled by the browser; the Door Rubber lead. Same note                                  |
+| `products/decoupling-rubber-for-train-railways.jpg` | Shot on a shop floor rather than a sweep. No longer a lead — demoted to the railway gallery          |
+| `products/curtain-wall-gaskets.jpg`                 | Phone snapshot of a hand holding a gasket over a desk; demoted from the category lead to the gallery |
+| `public/images/logo.png`                            | 120 × 120 bitmap — sharp at the 24px it is rendered at, and nowhere near enough for anything larger  |
 
 Backgrounds are inconsistent across the library (white sweep, grey seamless,
 shop floor, steel bench, wooden desk). That is why gallery tiles are
 `object-contain` on a panel rather than `object-cover` bleeding to the edge:
 cropping to fill would cut the section geometry out of half of them.
+
+### Two leads the library cannot fix
+
+Every photograph was scored for **resolved detail at the size the card
+actually requests**. A category card is 30vw, so `next/image` asks for a
+1080-wide source; the measurement renders each file to 1080 × 810 and takes
+the standard deviation of a Laplacian. That number, not the file's nominal
+dimensions, is what a visitor sees — several 2000px files in this library were
+upscaled by whoever produced them and resolve less detail than a 750px file
+that was not.
+
+| Family                               | Lead                                       | Native      | Detail at 1080w |
+| ------------------------------------ | ------------------------------------------ | ----------- | --------------- |
+| Window Profiles for Railway Industry | `products/epdm-railway-rubber-gaskets.jpg` | 2000 × 1333 | **10.36**       |
+| EPDM Strips                          | `cat-epdm-strips.jpg`                      | 2000 × 2000 | **3.79**        |
+| Door Rubber                          | `products/container-rubber.jpg`            | 750 × 750   | **5.13**        |
+
+The railway lead was replaced and is now fine: it was
+`decoupling-rubber-for-train-railways.jpg` (5.65, shot dark on a wooden shop
+floor, and showing track rather than a window profile). The new file resolves
+nearly twice the detail, sits on a white sweep, and actually depicts a window
+frame gasket, which the category name promises.
+
+**The other two have no better option in the library, and this was checked
+rather than assumed.** All 114 files were scored:
+
+- **EPDM Strips.** The only sharper strip photograph is
+  `products/epdm-strips-2.jpg` at 23.58 — the sharpest file on the whole site
+  — but it shows a self-adhesive tape on a bright yellow release liner. That
+  is a different product from the "flat and ribbed EPDM strip" the category
+  sells, and the yellow is the one strong colour on an otherwise black-and-
+  paper page. Sharpness is not worth misrepresenting the product.
+- **Door Rubber.** `products/container-rubber.jpg` is already the sharpest
+  door or container photograph that exists here. `container-rubber-seal-2.jpg`
+  is larger at 2000 × 1329 but resolves **1.95** — softer than the 750px file
+  it would replace. `container-rubber-seal.jpg` and `-seal-3.jpg` carry a
+  green cross-section graphic drawn over the photograph.
+
+So these two stay as they are, knowingly. They are first in the queue when the
+client shoots a replacement set — see item 9 in [`docs/TODO.md`](TODO.md).
+Nothing here was sharpened or retouched: the files are the client's own, and
+doctoring product photography to hide a resolution problem would only move the
+problem to whoever opens the image at full size.
 
 ## Why the catalogue is on a light ground
 
